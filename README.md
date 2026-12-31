@@ -43,6 +43,10 @@ The client calls two documented endpoints with `Authorization: Bearer <key>`:
 
 Errors are typed as `no-key`, `config`, `unauthorized` (HTTP 401), `http` (other non-2xx), `bad-response` (invalid JSON or shape) and `network` (transport failure, timeout or redirect). Requests have a 15 second deadline covering both request and body read. The undocumented 7-day dashboard endpoint is not called.
 
+## Server RPC
+
+The server entry registers the `getUsage` method on the `opencode-blast-usage` RPC id through `ctx.rpc.register`. It resolves the key per call, accepts an optional `baseUrl` input override, returns `{ account, requests }` on success and maps failures to the six RPC error kinds. The API key stays on the server and is never included in RPC input, output or error payloads.
+
 ## Development
 
 ```sh
