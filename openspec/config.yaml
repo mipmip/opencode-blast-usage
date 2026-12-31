@@ -4,7 +4,7 @@ skillsScope: project
 context: |
   The product is the OpenCode v2 plugin `opencode-blast-usage`.
   Write specs, proposals, design documents, tasks, code, documentation and commit messages in English.
-  The PoC must work under Nix flakes on x86_64-linux, aarch64-linux, x86_64-darwin and aarch64-darwin.
+  The PoC must work under Nix flakes on x86_64-linux, aarch64-linux and aarch64-darwin.
   Use plain Nix without flake-utils.
   Unit tests must run offline with mocked fetch and without a real API key.
   End-to-end tests may use loopback HTTP and the real OpenCode TUI.

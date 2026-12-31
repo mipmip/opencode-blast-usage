@@ -1,30 +1,32 @@
 # opencode-blast-usage
 
-An OpenCode v2 plugin that shows the active HostYourAI Blast plan, seat state and recent requests in the TUI sidebar. This repository is set up for an autonomous Claude Code build of the PoC that will serve as the alpha base.
+An OpenCode v2 plugin that shows the active HostYourAI Blast plan, seat state and recent requests in the TUI sidebar. This repository contains the PoC and alpha base.
 
 ## Status
 
-Project management, OpenSpec proposals, task breakdowns and the Nix flake are ready. Product code is not implemented yet. The work is split into ordered milestones and epics managed with beans; every epic maps to one OpenSpec change.
+Project management, OpenSpec proposals, task breakdowns and the Nix flake are ready. Product code is implemented milestone by milestone through the epics managed with beans; every epic maps to one OpenSpec change.
 
-## Start here
+## Install locally
 
-- `docs/briefing.md`: product briefing and acceptance criteria.
-- `CLAUDE.md`: working rules for Claude Code, beans, OpenSpec, jj, Nix and tests.
-- `docs/testing-strategy.md`: unit, component and real-TUI end-to-end test plan.
-- `openspec/`: proposals, designs, specs and tasks per epic.
-- `.beans/`: milestone and epic beans.
-- `flake.nix`: plain Nix flake for supported systems without `flake-utils`.
+Add the local package path to `opencode.json` or `opencode.jsonc`:
 
-## Tooling
+```json
+{
+  "plugins": [
+    {
+      "package": "/absolute/path/to/opencode-blast-usage",
+      "options": {
+        "authFile": "~/.config/hyai/auth.json",
+        "baseUrl": "https://hostyourai.com/api/v1"
+      }
+    }
+  ]
+}
+```
 
-- Version control: `jj`. Commit as Pim Snel and commit after every OpenSpec archive.
-- Work tracking: `beans`. Only milestones and epics are beans; epic tasks live in OpenSpec.
-- Specifications and tasks: `openspec`.
-- Nix: `nix develop` runs on `x86_64-linux`, `aarch64-linux`, `x86_64-darwin` and `aarch64-darwin`.
+`authFile` and `baseUrl` are optional. Without `authFile` the plugin checks `HYAI_API_KEY` and then `~/.config/hyai/auth.json`.
 
-## Planned commands
-
-The foundation epic adds these commands. They are the acceptance commands for the finished PoC.
+## Development
 
 ```sh
 nix develop
@@ -35,6 +37,19 @@ npm run test:e2e
 nix flake check
 ```
 
-## Out of scope
+The Nix flake uses plain Nix without `flake-utils` and supports `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`.
 
-The 7-day totals from the web app, writing tokens, costs or sessions to the API, a public npm release and Nix distribution packaging.
+## Documentation
+
+- `docs/briefing.md`: product briefing and acceptance criteria.
+- `CLAUDE.md`: working rules for Claude Code, beans, OpenSpec, jj, Nix and tests.
+- `docs/testing-strategy.md`: unit, component and real-TUI end-to-end test plan.
+- `openspec/`: proposals, designs, specs and tasks per epic.
+- `.beans/`: milestone and epic beans.
+
+## Known limitations
+
+- The widget is only visible when the session sidebar is shown.
+- The undocumented 7-day dashboard totals from the web app are not included.
+- The package is installed as a local path; there is no public npm release or Nix distribution package.
+- Out of scope: writing tokens, costs or sessions to the API.

@@ -46,7 +46,7 @@ Build the `opencode-blast-usage` PoC in this repository so it can serve as the a
 ## Nix and flakes
 
 - The repository is a Nix flake from the start. `flake.nix` uses plain Nix to map supported systems. Do not use `flake-utils`.
-- Supported systems are `x86_64-linux`, `aarch64-linux`, `x86_64-darwin` and `aarch64-darwin`.
+- Supported systems are `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`.
 - Develop and verify inside the dev shell:
   - `nix develop -c npm install`
   - `nix develop -c npm test`

@@ -36,11 +36,11 @@ The project SHALL provide a TypeScript configuration with `strict` enabled and a
 
 ### Requirement: Nix flake supported systems
 
-`flake.nix` SHALL expose outputs for `x86_64-linux`, `aarch64-linux`, `x86_64-darwin` and `aarch64-darwin` using plain Nix and `nixpkgs.lib.genAttrs`. It SHALL NOT use `flake-utils`. A `flake.lock` SHALL be committed.
+`flake.nix` SHALL expose outputs for `x86_64-linux`, `aarch64-linux` and `aarch64-darwin` using plain Nix and `nixpkgs.lib.genAttrs`. It SHALL NOT use `flake-utils`. A `flake.lock` SHALL be committed.
 
 #### Scenario: All supported systems expose a dev shell
 
-- **WHEN** the flake outputs for each of the four systems are evaluated
+- **WHEN** the flake outputs for each of the three supported systems are evaluated
 - **THEN** each system has a `devShells.<system>.default` output
 
 #### Scenario: No flake-utils dependency

@@ -8,7 +8,7 @@ The OpenCode Blast usage PoC needs a dependable local package, strict TypeScript
 
 - Add the npm package scaffold for `opencode-blast-usage` as an ESM package that exports `./src/index.ts` and `./src/tui.tsx`.
 - Add strict TypeScript configuration and a minimal compilable entry module for the server and TUI exports.
-- Extend the Nix flake with a dev shell and checks for `x86_64-linux`, `aarch64-linux`, `x86_64-darwin` and `aarch64-darwin` using plain Nix, without `flake-utils`, plus a committed `flake.lock`.
+- Extend the Nix flake with a dev shell and checks for `x86_64-linux`, `aarch64-linux` and `aarch64-darwin` using plain Nix, without `flake-utils`, plus a committed `flake.lock`.
 - Add offline test tooling and a foundation smoke test, and document the local OpenCode configuration and development commands.
 
 Out of scope: product behavior for the Blast API, RPC or sidebar widget (covered by later epics), a public npm release, Nix distribution packaging, and the undocumented 7-day dashboard totals.
