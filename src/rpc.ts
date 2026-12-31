@@ -3,7 +3,19 @@ import { Rpc } from "@opencode/plugin/rpc";
 const seatSchema = {
   type: "object",
   properties: {
-    tier: { type: "string" },
+    tier: {
+      anyOf: [
+        { type: "string" },
+        {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+          },
+          additionalProperties: true,
+        },
+      ],
+    },
     status: { type: "string" },
     models: {
       type: "array",
