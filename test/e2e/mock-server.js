@@ -9,7 +9,7 @@ export function createAccount(overrides = {}) {
     unlimited: true,
     seats: [
       {
-        tier: "pro",
+        tier: { id: "dsflash", name: "DeepSeek V4.1 Flash" },
         status: "active",
         models: ["kimi-k3", "deepseek"],
         allowance: { kind: "unlimited" },

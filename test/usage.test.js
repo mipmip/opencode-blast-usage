@@ -59,7 +59,7 @@ function accountFixture(overrides = {}) {
     unlimited: true,
     seats: [
       {
-        tier: "pro",
+        tier: { id: "dsflash", name: "DeepSeek V4.1 Flash" },
         status: "active",
         models: ["kimi-k3", "deepseek"],
         allowance: { kind: "unlimited" },
@@ -256,6 +256,26 @@ test("fetchAccount handles missing seats as an empty list", async () => {
   mockFetch(() => jsonResponse({ plan_name: "Blast Pro", unlimited: true }));
   const account = await fetchAccount("hyai-rt-test");
   assert.deepEqual(account.seats, []);
+});
+
+test("fetchAccount accepts object seat tiers", async () => {
+  mockFetch(() =>
+    jsonResponse(
+      accountFixture({
+        seats: [
+          {
+            tier: { id: "dsflash", name: "DeepSeek V4.1 Flash" },
+            status: "canceling",
+            models: ["deepseek-ai/DeepSeek-V4.1-Flash-1214"],
+            allowance: null,
+          },
+        ],
+      }),
+    ),
+  );
+  const account = await fetchAccount("hyai-rt-test");
+  assert.deepEqual(account.seats[0].tier, { id: "dsflash", name: "DeepSeek V4.1 Flash" });
+  assert.equal(account.seats[0].status, "canceling");
 });
 
 test("fetchAccount maps HTTP 401 and other errors", async () => {

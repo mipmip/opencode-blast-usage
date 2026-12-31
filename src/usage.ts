@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 export interface BlastSeat {
-  tier?: string;
+  tier?: unknown;
   status?: string;
   models?: string[];
   allowance?: unknown;
@@ -221,7 +221,6 @@ async function requestJson(
 
 function parseSeat(raw: unknown): BlastSeat | undefined {
   if (!isRecord(raw)) return undefined;
-  if (raw.tier !== undefined && typeof raw.tier !== "string") return undefined;
   if (raw.status !== undefined && typeof raw.status !== "string") return undefined;
   if (raw.requests_per_minute !== undefined && typeof raw.requests_per_minute !== "number") {
     return undefined;
