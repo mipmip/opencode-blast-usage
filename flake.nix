@@ -22,6 +22,7 @@
             pkgs.nodejs_24
             pkgs.opencode
             pkgs.git
+            pkgs.tmux
           ];
         };
       });

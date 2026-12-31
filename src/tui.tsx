@@ -7,6 +7,7 @@ import {
   REFRESH_INTERVAL_MS,
   RPC_UNAVAILABLE_RETRY_DELAYS_MS,
   buildWidgetViewModel,
+  refreshIntervalMs,
   type WidgetSnapshot,
   type WidgetViewModel,
 } from "./widget.js";
@@ -165,7 +166,7 @@ export default Plugin.define({
 
     renderWidget();
     void refresh();
-    const timer = setInterval(() => void refresh(), REFRESH_INTERVAL_MS);
+    const timer = setInterval(() => void refresh(), refreshIntervalMs());
 
     return () => {
       generation += 1;

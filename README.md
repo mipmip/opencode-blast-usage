@@ -4,7 +4,7 @@ An OpenCode v2 plugin that shows the active HostYourAI Blast plan, seat state an
 
 ## Status
 
-Project management, OpenSpec proposals, task breakdowns and the Nix flake are ready. Product code is implemented milestone by milestone through the epics managed with beans; every epic maps to one OpenSpec change.
+All milestones and epics are implemented, tested and archived. The PoC is ready as an alpha base for later development.
 
 ## Install locally
 
@@ -75,7 +75,19 @@ npm run test:e2e
 nix flake check
 ```
 
-The Nix flake uses plain Nix without `flake-utils` and supports `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`.
+The Nix flake uses plain Nix without `flake-utils` and supports `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`. The dev shell provides Node.js 24 with npm, `opencode`, git and `tmux` for the end-to-end harness.
+
+`npm test` runs the offline unit and component suite with mocked fetch. `npm run test:e2e` starts a loopback mock Blast API and runs the real OpenCode TUI in tmux with temporary `HOME` and XDG directories. The end-to-end suite uses `OPENCODE_BLAST_REFRESH_MS` to shorten the refresh interval during its refresh and network-error scenario; the default refresh interval remains five minutes and the environment variable is not a plugin option.
+
+## Testing proof
+
+| Criterion | Proof |
+| --------- | ----- |
+| `npm test` passes without network or a real key | `env -u HYAI_API_KEY npm test` |
+| Valid `hyai-rt-` key shows plan, model and requests in a real OpenCode TUI | E2E valid-key scenario |
+| No key or HTTP 401 hides the widget without a crash | E2E missing-key and HTTP 401 scenarios |
+| Network error keeps last data and shows a toast | E2E refresh and network-error scenario |
+| `npx tsc --noEmit` passes with strict TypeScript | Typecheck command and `nix flake check` |
 
 ## Documentation
 

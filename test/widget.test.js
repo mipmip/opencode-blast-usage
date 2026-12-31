@@ -6,6 +6,7 @@ process.env.TZ = "UTC";
 import {
   buildWidgetViewModel,
   formatTime,
+  refreshIntervalMs,
   selectRecentRequests,
   stripProviderPrefix,
 } from "../src/widget.ts";
@@ -44,6 +45,14 @@ function usageFixture({ account = {}, requests } = {}) {
     ],
   };
 }
+
+test("refreshIntervalMs defaults to five minutes and accepts a test override", () => {
+  assert.equal(refreshIntervalMs({}), 300_000);
+  assert.equal(refreshIntervalMs({ OPENCODE_BLAST_REFRESH_MS: "500" }), 500);
+  assert.equal(refreshIntervalMs({ OPENCODE_BLAST_REFRESH_MS: "10" }), 100);
+  assert.equal(refreshIntervalMs({ OPENCODE_BLAST_REFRESH_MS: "bad" }), 300_000);
+  assert.equal(refreshIntervalMs({ OPENCODE_BLAST_REFRESH_MS: "0" }), 300_000);
+});
 
 test("stripProviderPrefix removes only a leading provider prefix", () => {
   assert.equal(stripProviderPrefix("moonshot/kimi-k3"), "kimi-k3");

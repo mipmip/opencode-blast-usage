@@ -30,33 +30,33 @@ Harness requirements:
 
 - Start a local mock Blast API server on loopback, using an ephemeral port.
 - Cover both `/blast/me` and `/route/last?limit=10` with deterministic fixtures and configurable failures: missing key, HTTP 401, other HTTP errors, delayed or dropped connections, and invalid JSON.
-- Create a temporary `HOME` and XDG config directory with an `opencode.json` that loads the local package by path and passes `options.authFile` and `options.baseUrl` pointing at temporary data and the mock server.
-- Launch the real OpenCode TUI inside a pseudo terminal, navigate to or create a session with the sidebar visible, and capture rendered output.
-- Use bounded timeouts for every wait, terminate child processes reliably, and leave no temporary servers or processes running.
+- Create a temporary `HOME` and XDG config directories with an `opencode.json` that loads the local package by path and passes `options.authFile` and `options.baseUrl` pointing at temporary data and the mock server. The child environment is sanitized so inherited OpenCode and HostYourAI settings do not leak into the test.
+- Launch the real OpenCode TUI inside a tmux session that provides the pseudo terminal, wait for the home prompt, create a session so the sidebar is visible, and capture rendered pane output.
+- Use bounded timeouts for every wait, terminate the tmux server and child processes reliably, and mark the run failed if a process survives cleanup.
 - The suite must fail with a nonzero exit status when any assertion fails.
 
 Required end-to-end scenarios:
 
-1. Valid key: the sidebar shows the header, `Blast Pro`, the model without provider prefix, `unlimited` with the first seat status, and the last three requests with `HH:MM`, model and status.
-2. Missing key: the widget is hidden and the TUI remains alive without a crash.
-3. HTTP 401: the widget is hidden and the TUI remains alive without a crash.
-4. No seats: the widget is hidden and the TUI remains alive.
-5. Network failure after an initial successful load: the last known data stays visible and an error toast appears.
+1. Valid key: the sidebar shows the header, `Blast Pro`, the model without provider prefix, `unlimited` with the first seat status, and the last three requests with `HH:MM`, model and status, and the mock records bearer authentication on both documented endpoints.
+2. Refresh and network failure: a short `OPENCODE_BLAST_REFRESH_MS` test interval proves updated account data is rendered, then a network failure keeps the last known data visible and shows an error toast.
+3. Missing key: the widget is hidden and the TUI remains alive without a crash.
+4. HTTP 401: the widget is hidden and the TUI remains alive without a crash.
+5. No seats: the widget is hidden and the TUI remains alive.
 
-The five-minute refresh interval, remounting, stale-response rejection and cleanup are proven deterministically in component tests with fake timers rather than by waiting five minutes in the real TUI. The plugin options remain limited to `authFile` and `baseUrl`.
+The five-minute default refresh interval, remounting, stale-response rejection and cleanup are proven deterministically in component tests with fake timers. The end-to-end suite uses `OPENCODE_BLAST_REFRESH_MS` only to shorten the interval for the refresh and network-error scenario; the plugin options remain limited to `authFile` and `baseUrl`.
 
 ## Acceptance matrix
 
 | Criterion | Proven by |
 | --------- | --------- |
 | `npm test` succeeds without network | Unit suite, run with `env -u HYAI_API_KEY` |
-| Valid `hyai-rt-` key shows plan, model and requests in a real OpenCode TUI | E2E scenario 1 |
-| No key or HTTP 401 hides the widget without a crash | E2E scenarios 2 and 3 |
-| Network error keeps the last data and shows a toast | E2E scenario 5 |
+| Valid `hyai-rt-` key shows plan, model and requests in a real OpenCode TUI | E2E valid-key scenario |
+| No key or HTTP 401 hides the widget without a crash | E2E missing-key and HTTP 401 scenarios |
+| Network error keeps the last data and shows a toast | E2E refresh and network-error scenario |
 | `npx tsc --noEmit` succeeds with strict TypeScript | Typecheck command and Nix flake check |
 
 ## Nix verification
 
 - `nix flake check` runs type checking and the offline unit suite for every supported system.
-- `nix develop -c npm run test:e2e` runs the real TUI end-to-end suite with `opencode` from the dev shell.
+- `nix develop -c npm run test:e2e` runs the real TUI end-to-end suite with `opencode` and `tmux` from the dev shell.
 - `nix develop -c npx tsc --noEmit` and `nix develop -c npm test` must match the host results.
