@@ -26,6 +26,23 @@ Add the local package path to `opencode.json` or `opencode.jsonc`:
 
 `authFile` and `baseUrl` are optional. Without `authFile` the plugin checks `HYAI_API_KEY` and then `~/.config/hyai/auth.json`.
 
+## API key and endpoints
+
+The key is resolved in this order:
+
+1. plugin option `authFile`, a path to a JSON file with an `api_key` field
+2. environment variable `HYAI_API_KEY`
+3. `~/.config/hyai/auth.json`
+
+Keys are trimmed. Missing, unreadable, malformed or empty sources are skipped and the next source is tried. `baseUrl` defaults to `https://hostyourai.com/api/v1`; HTTP is allowed only for localhost, `127.0.0.0/8` and `::1` so the bearer token never travels in clear text.
+
+The client calls two documented endpoints with `Authorization: Bearer <key>`:
+
+- `GET /blast/me` for the account, plan, model, unlimited flag and seats
+- `GET /route/last?limit=10` for the recent requests
+
+Errors are typed as `no-key`, `config`, `unauthorized` (HTTP 401), `http` (other non-2xx), `bad-response` (invalid JSON or shape) and `network` (transport failure, timeout or redirect). Requests have a 15 second deadline covering both request and body read. The undocumented 7-day dashboard endpoint is not called.
+
 ## Development
 
 ```sh
