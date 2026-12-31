@@ -1,0 +1,29 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  The product is the OpenCode v2 plugin `opencode-blast-usage`.
+  Write specs, proposals, design documents, tasks, code, documentation and commit messages in English.
+  The PoC must work under Nix flakes on x86_64-linux, aarch64-linux, x86_64-darwin and aarch64-darwin.
+  Use plain Nix without flake-utils.
+  Unit tests must run offline with mocked fetch and without a real API key.
+  End-to-end tests may use loopback HTTP and the real OpenCode TUI.
+  Never reverse engineer or call the undocumented 7-day dashboard endpoint; keep the data layer extensible for a future aggregation endpoint.
+  Out of scope: 7-day totals from the web app, writing tokens, costs or sessions to the API, a public npm release and Nix distribution packaging.
+
+rules:
+  proposal:
+    - State what is out of scope.
+  tasks:
+    - Every task must include its verification command or observable check.
+    - Keep tests and documentation in the task group that introduces the behavior.
+
+operations:
+  apply:
+    guidance:
+      - Keep openspec task checkboxes current as work is completed.
+      - Run npx tsc --noEmit, npm test, npm run test:e2e and nix flake check for the affected change before marking it complete.
+  archive:
+    guidance:
+      - After archiving, commit code, tests, docs, bean updates, main spec updates and the archived change with jj as Pim Snel.
+      - Do not add AI attribution or self-promotional trailers.
