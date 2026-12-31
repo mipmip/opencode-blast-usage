@@ -47,6 +47,23 @@ Errors are typed as `no-key`, `config`, `unauthorized` (HTTP 401), `http` (other
 
 The server entry registers the `getUsage` method on the `opencode-blast-usage` RPC id through `ctx.rpc.register`. It resolves the key per call, accepts an optional `baseUrl` input override, returns `{ account, requests }` on success and maps failures to the six RPC error kinds. The API key stays on the server and is never included in RPC input, output or error payloads.
 
+## Sidebar widget
+
+```
+● Blast
+Blast Pro · Kimi K3
+unlimited · active
+
+last requests
+14:02  kimi-k3    200
+13:58  kimi-k3    200
+13:51  deepseek  200
+```
+
+The widget is a compact, stateless sidebar widget with a fixed height. Provider prefixes are stripped from model names. It refreshes on mount and every 5 minutes, remounts its slot on each new snapshot and ignores stale responses. The dot is green for healthy data, grey while loading and red for an error without data.
+
+The widget hides when no key is available, when the API rejects the key with HTTP 401, or when the account has no seats. Other refresh failures keep the last known data visible and show one `Blast` error toast per failure episode until a refresh succeeds.
+
 ## Development
 
 ```sh
